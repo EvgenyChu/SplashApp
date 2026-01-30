@@ -4,6 +4,9 @@ plugins {
 }
 
 val compose_version = rootProject.extra.get("compose_version") as String
+val keystorePath: String by project
+val keystorePassword: String by project
+val keyAliasName: String by project
 
 android {
     namespace = "com.example.splashapp"
@@ -14,11 +17,24 @@ android {
         minSdk = 30
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
+        setProperty("archivesBaseName", "SpalashApp-$versionName")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(keystorePath)
+            storePassword = keystorePassword
+            keyAlias = keyAliasName
+            keyPassword = keystorePassword
+            enableV1Signing = true  // Для старых устройств
+            enableV2Signing = true  // Для Android 7.0+
+            enableV3Signing = true  // Для Android 9.0+
         }
     }
 
@@ -29,8 +45,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8

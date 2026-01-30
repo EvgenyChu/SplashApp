@@ -16,8 +16,8 @@ class StartupOnBootUpReceiver : BroadcastReceiver() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             Log.e("PackageInstaller", "intent")
             context.startActivity(intent)
-            val activity = context as Activity
-            activity.finishAffinity()
+            /*val activity = context as Activity
+            activity.finishAffinity()*/
         }
 
         if (Intent.ACTION_LOCKED_BOOT_COMPLETED == intent.action) {
